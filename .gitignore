@@ -1,0 +1,23 @@
+
+# Database credentials
+/config/db.php
+/config/db.local.php
+
+# Environment secrets
+.env
+.env.*
+
+# Database exports and existing records
+/database/*.sql
+/database/**/*.sql
+
+# Local diagnostic and setup scripts
+/test_db.php
+/admin/create_admin.php
+
+# Editor files
+.vscode/
+
+# Archives and logs
+*.zip
+*.log
