@@ -409,7 +409,7 @@
             <div>
                 <h3>Share Feedback</h3>
                 <p>
-                    Give a rating and share your experience.
+                    Share your experience and help improve the learning experience.
                 </p>
             </div>
 
