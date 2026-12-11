@@ -1,23 +1,23 @@
 
 FROM php:8.4-fpm
 
-# Install only Nginx
+# Install Nginx
 RUN apt-get update \
     && apt-get install -y --no-install-recommends nginx \
     && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
 
-# Install only the MySQLi extension
+# Install MySQLi
 RUN docker-php-ext-install mysqli
 
 WORKDIR /var/www/html
 
 COPY . .
 
-# Configure Nginx and PHP-FPM
+# Configure Nginx
 RUN rm -f /etc/nginx/sites-enabled/default \
     && printf '%s\n' \
     'server {' \
-    '    listen PORT_PLACEHOLDER;' \
+    '    listen 3000;' \
     '    server_name _;' \
     '    root /var/www/html;' \
     '    index index.php index.html;' \
@@ -39,4 +39,4 @@ RUN rm -f /etc/nginx/sites-enabled/default \
 
 EXPOSE 3000
 
-CMD ["sh", "-c", "sed \"s/PORT_PLACEHOLDER/${PORT:-3000}/\" /etc/nginx/conf.d/default.conf > /tmp/default.conf && cp /tmp/default.conf /etc/nginx/conf.d/default.conf && php-fpm -D && exec nginx -g 'daemon off;'"]
+CMD ["sh", "-c", "PORT=${PORT:-3000}; sed -i \"s/listen 3000;/listen ${PORT};/\" /etc/nginx/conf.d/default.conf && nginx -t && php-fpm -D && exec nginx -g 'daemon off;'"]
